@@ -24,6 +24,12 @@ export async function resolveModel(config: OpenDexConfig): Promise<LanguageModel
     case "openai":
       if (!process.env.OPENAI_API_KEY) throw new Error("no OpenAI API key is set");
       return createOpenAI({ apiKey: process.env.OPENAI_API_KEY })(model);
+    case "groq":
+      if (!process.env.GROQ_API_KEY) throw new Error("no Groq API key is set");
+      return createOpenAI({ apiKey: process.env.GROQ_API_KEY, baseURL: "https://api.groq.com/openai/v1" })(model);
+    case "deepseek":
+      if (!process.env.DEEPSEEK_API_KEY) throw new Error("no DeepSeek API key is set");
+      return createOpenAI({ apiKey: process.env.DEEPSEEK_API_KEY, baseURL: "https://api.deepseek.com/v1" })(model);
     case "anthropic":
       if (!process.env.ANTHROPIC_API_KEY) throw new Error("no Anthropic API key is set");
       return createAnthropic({ apiKey: process.env.ANTHROPIC_API_KEY })(model);

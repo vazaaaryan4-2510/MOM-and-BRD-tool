@@ -22,7 +22,7 @@ export type RealtimeProvider = "gateway" | "openai";
  *  `openai`/`anthropic` are bring-your-own-key; `gateway` is the Vercel AI
  *  Gateway (one key, any provider); `opendex` is our hosted subscription
  *  (reserved — not implemented yet). */
-export type LlmProvider = "apple" | "openai" | "anthropic" | "gateway" | "opendex";
+export type LlmProvider = "apple" | "openai" | "anthropic" | "gateway" | "opendex" | "groq" | "deepseek";
 /** How a provider authenticates: `none` (local), `key` (user-pasted secret), or
  *  `account` (a session we manage — reserved for the OpenDex subscription). */
 export type ProviderAuth = "none" | "key" | "account";
@@ -31,7 +31,9 @@ export type SecretName =
   | "ELEVENLABS_API_KEY"
   | "TAVILY_API_KEY"
   | "OPENAI_API_KEY"
-  | "ANTHROPIC_API_KEY";
+  | "ANTHROPIC_API_KEY"
+  | "GROQ_API_KEY"
+  | "DEEPSEEK_API_KEY";
 
 export interface OpenDexConfig {
   version: 1;
@@ -124,6 +126,8 @@ export interface SecretsPresence {
   TAVILY_API_KEY: boolean;
   OPENAI_API_KEY: boolean;
   ANTHROPIC_API_KEY: boolean;
+  GROQ_API_KEY: boolean;
+  DEEPSEEK_API_KEY: boolean;
 }
 
 /** What the renderer receives — config plus which secrets are set (never the values). */
@@ -188,6 +192,8 @@ export const SECRET_NAMES: SecretName[] = [
   "TAVILY_API_KEY",
   "OPENAI_API_KEY",
   "ANTHROPIC_API_KEY",
+  "GROQ_API_KEY",
+  "DEEPSEEK_API_KEY",
 ];
 
 /** Deep-merge a partial patch into a config (one level of nesting is enough here). */

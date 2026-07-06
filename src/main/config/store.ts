@@ -135,6 +135,8 @@ function secretsPresence(): SecretsPresence {
     TAVILY_API_KEY: hasSecret("TAVILY_API_KEY"),
     OPENAI_API_KEY: hasSecret("OPENAI_API_KEY"),
     ANTHROPIC_API_KEY: hasSecret("ANTHROPIC_API_KEY"),
+    GROQ_API_KEY: hasSecret("GROQ_API_KEY"),
+    DEEPSEEK_API_KEY: hasSecret("DEEPSEEK_API_KEY"),
   };
 }
 

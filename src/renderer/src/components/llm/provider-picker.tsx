@@ -21,6 +21,8 @@ const PROVIDER_ICON: Record<LlmProvider, LucideIcon> = {
   anthropic: KeyRound,
   gateway: Network,
   opendex: Cloud,
+  groq: KeyRound,
+  deepseek: KeyRound,
 };
 
 const CUSTOM = "__custom__";
