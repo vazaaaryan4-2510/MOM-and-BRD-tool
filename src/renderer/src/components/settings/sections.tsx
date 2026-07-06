@@ -207,6 +207,7 @@ function VoiceInputSection({ data, setConfig, setSecret }: SectionProps) {
             options={[
               { value: "whisper-local", label: "Local Whisper (free, offline)" },
               { value: "vosk-local", label: "Local Vosk (free, offline, fast)" },
+              { value: "groq", label: "Groq Whisper (cloud, fastest)" },
               { value: "openai", label: "OpenAI Whisper (cloud)" },
               { value: "webspeech", label: "Web Speech (browser)" },
             ]}
@@ -218,6 +219,14 @@ function VoiceInputSection({ data, setConfig, setSecret }: SectionProps) {
               hint="Used in the main process to transcribe captured audio."
               present={secrets.OPENAI_API_KEY}
               onSave={(v) => setSecret("OPENAI_API_KEY", v)}
+            />
+          )}
+          {config.voiceInput.sttProvider === "groq" && (
+            <SecretField
+              label="Groq API key"
+              hint="Used in the main process to transcribe captured audio via Groq's fast Whisper."
+              present={secrets.GROQ_API_KEY}
+              onSave={(v) => setSecret("GROQ_API_KEY", v)}
             />
           )}
           {config.voiceInput.sttProvider === "whisper-local" && (

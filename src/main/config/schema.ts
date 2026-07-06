@@ -9,7 +9,7 @@ export type UserGender = "male" | "female" | "unspecified";
 export type WakeMode = "webspeech" | "manual" | "vosk";
 /** Window layout: the full themed experience, or a slim top-pinned bar. */
 export type WindowMode = "full" | "notch";
-export type SttProvider = "webspeech" | "openai" | "whisper-local" | "vosk-local";
+export type SttProvider = "webspeech" | "openai" | "groq" | "whisper-local" | "vosk-local";
 /** How the voice session runs: `pipeline` = wake → STT → LLM → TTS (separate
  *  engines, free/local options); `realtime` = one speech-to-speech model over a
  *  WebSocket (most natural voice, needs a gateway key). */

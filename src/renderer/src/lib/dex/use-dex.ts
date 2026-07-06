@@ -369,7 +369,7 @@ export function useDex(options: UseDexOptions): UseDexResult {
       }
       sttEngineRef.current?.engine.dispose();
       let engine: SttEngine;
-      if (provider === "openai") {
+      if (provider === "openai" || provider === "groq") {
         engine = new CloudSttEngine("openai");
       } else if (provider === "whisper-local") {
         const { WhisperSttEngine } = await import("./engines/whisper-stt");
